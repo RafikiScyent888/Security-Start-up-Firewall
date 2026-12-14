@@ -50,7 +50,10 @@ import { createServer } from "http";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
-const CHROME = process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const CHROME = process.env.CHROME || "/opt/pw-browsers/chromium";
+/* the instructor PIN, from CWP_PIN: never written in this public repo */
+const PIN = (process.env.CWP_PIN || "").trim();
+if (!/^\d{4,8}$/.test(PIN)) { console.log("Set CWP_PIN to the instructor PIN to run this check."); process.exit(2); }
 const ARGS = ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader",
               "--no-sandbox", "--disable-dev-shm-usage"];
 
@@ -473,10 +476,10 @@ async function run(plant) {
       if (/where they will get stuck/i.test(await text(page, "#pane"))) {
         fail("the notes are behind the PIN", "a wrong PIN opened them");
       }
-      await page.fill("#pin", "3693");
+      await page.fill("#pin", PIN);
       await page.click('form[data-form="pin"] button[type="submit"]');
       const open8 = await text(page, "#pane");
-      if (!/where they will get stuck/i.test(open8)) fail("the notes are behind the PIN", "3693 did not open them");
+      if (!/where they will get stuck/i.test(open8)) fail("the notes are behind the PIN", "the PIN did not open them");
       if (!/door, not a lock/i.test(open8)) {
         fail("the notes are behind the PIN", "the notes do not say that a client-side PIN is not access control");
       }
@@ -533,6 +536,7 @@ async function run(plant) {
     }
 
     /* ---- 9. the rail and the drawer ------------------------------ */
+    let railCount = 0;
     {
       /* On a desk the rail is simply there. */
       const { page } = await open(1280, 900);
@@ -541,6 +545,7 @@ async function run(plant) {
       }
       const railShown = await page.$eval("#tabs", el => getComputedStyle(el).display !== "none");
       if (!railShown) fail("the rail is there on a desk, the drawer on a phone", "the rail is hidden on a desk");
+      railCount = await page.$$eval("#tabs button", els => els.length);
       await page.close();
     }
     {
@@ -568,7 +573,7 @@ async function run(plant) {
              "these panes are off the edge or too small to hit on a phone: " + off.join(", "));
       }
       const count = await page.$$eval("#tabs button", els => els.length);
-      if (count !== 7) fail("the rail is there on a desk, the drawer on a phone", "the drawer lists " + count + " panes, not seven");
+      if (count < 7 || count !== railCount) fail("the rail is there on a desk, the drawer on a phone", "the drawer lists " + count + " panes, the rail " + railCount);
 
       /* Picking one closes it again. */
       await page.click('[data-tab="log"]');

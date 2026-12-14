@@ -81,7 +81,8 @@ running on it.
 ### Not needed to run
 
 `verify/` — the checks. `CLAUDE.md` — the full build document for all five
-tiers. `instructions/` — the working rules for this programme.
+tiers. (The copies of the program's working rules that were kept in `instructions/` were taken out on
+14 December 2026: they named the instructor PIN, and this repo is public.)
 
 **If you only want to upload what makes the site work, that is `index.html`
 and `assets/`.** Everything else is for whoever maintains it.
@@ -132,11 +133,11 @@ files the same way a browser does. There are no dependencies for the site.
 
 ## For instructors
 
-**The PIN is 3693.** It opens the Notes pane and the instructor half of the
+**The PIN is the program's instructor PIN** (it is not written in this public repo). It opens the Notes pane and the instructor half of the
 AAR — what students got stuck on, the decision trail, and questions to put to
 the room, generated from what that student actually did.
 
-The PIN is in the page source, and anyone who looks will find it. There is no
+Only a hash of the PIN is in the page source, and four digits behind a hash can be found by anyone who tries them all. There is no
 server here to check a secret against, so it stops somebody wandering in by
 accident and stops nothing else. Nothing behind it would do harm in front of
 it — and a student who works out that client-side access control is not access

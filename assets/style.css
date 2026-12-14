@@ -499,7 +499,7 @@ button[disabled] { cursor: not-allowed; }
 .map .link { stroke: var(--edge); stroke-width: 2; }
 .map .link.uninspected { stroke-dasharray: 6 4; }
 .map .seg-box { fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 4 4; }
-.map .seg-label { fill: var(--purple); font-weight: 700; }
+.map .seg-label { fill: var(--purple); font-weight: 700; filter: url(#mapLabelBack); }
 
 .device-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .device-list button { width: 100%; text-align: left; }

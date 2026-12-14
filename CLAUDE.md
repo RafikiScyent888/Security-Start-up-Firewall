@@ -1737,7 +1737,7 @@ be built. **15** forces the disclosure dilemma while the investigation is live.
   key `cwp:dyslexia`, so one choice carries across every site in the programme
 - **AAA throughout**, verified on painted pixels
 - **Instructor notes are for other instructors who will use this**, hidden
-  behind the **instructor toggle, PIN 3693**
+  behind the **instructor toggle, the instructor PIN**
 - **Build order: rebuild Tier 1 fresh**, with everything since. The old code
   is gone and the design has moved a long way past it
 
@@ -1754,7 +1754,7 @@ be built. **15** forces the disclosure dilemma while the investigation is live.
 | **The log** | Every packet the router judged, plus **the verdict board** |
 | **VOO** | Empty, and the emptiness is the content |
 | **Objectives** | The six, with the hint ladder |
-| **Notes** | Instructor notes behind PIN 3693 |
+| **Notes** | Instructor notes behind the instructor PIN |
 
 **RITSCOM, the Action Date Tracker and NTK are not here.** There is no
 business at Tier 1 and nothing to maintain or to file. They arrive at Tier 2
@@ -1903,7 +1903,7 @@ because question four is sustain-and-improve rather than a mark out of ten.
 |---|---|
 | **Scope** | The whole spine, Tier 1 to Tier 5 |
 | **How "how they did" is said** | **Side by side** — where the business ended up, and SY0-701 coverage by domain. **No letter, no percentage, no pass mark** |
-| **Versions** | Two. The student's AAR, and an instructor view behind **PIN 3693** |
+| **Versions** | Two. The student's AAR, and an instructor view behind **the instructor PIN** |
 | **Keepable** | Yes. To be peer reviewed before students see it |
 | **Replays** | Shown with the attempt number. Replaying is the point — brushing up, not failing |
 | **The insiders** | **Good, bad and ugly as three angles on what the student actually did.** Not three alternative paths shown side by side. Classroom discussion then compares real runs |
@@ -1998,6 +1998,28 @@ Tier 2**, drawn from the Tier 2 design rather than invented.
   any of the six objectives, so it was left rather than invented
 
 ---
+
+## 9i. THE ACCREDITATION PASS — 14 December 2026
+
+The owner, 14 December 2026: "Yes, start on the single study sites" (after the five sim sites), and on the copies of the
+standing instructions kept in this public repo: "Remove them".
+- **The PIN is out of this repo's files.** `instructions/` (GLOBAL-CLAUDE.md, exam-prep-coach.md and its README, which all
+  named the PIN) is gone: the private Claude-Standing-Instructions repo keeps them. `assets/instructor.js` checks a hash
+  (FNV-1a of "patchbay-instructor:" + the PIN, the same as Patch Bay and the Subnet Calculator); the README, this file and
+  `verify/page.mjs` (which reads `CWP_PIN`) no longer name it. Older commits still hold it: rewriting history needs the
+  owner's word.
+- **The map.** Every link is drawn before every box: a link drawn with each device ran across the boxes before it (through
+  "Phone" and its address, 3.8:1). The count of ways in sits beside the router, off the links fanning out below it. The boxes
+  are 140 by 80 (were 132 by 62): "reachable from outside" was wider than its box and sat on its red edge (1.9:1, 1.8:1 in the
+  dark theme); it is two lines inside now. A segment's name (students name their own at Tier 2) has a backing in the map's
+  own colour, so a link under it never runs through its words.
+- **The footer** is the program's; the RFC 5737 note stays above it as an aside.
+- `verify/page.mjs`: the phone drawer must list every pane the desk rail does (it expected a fixed seven, and the tiers had
+  made it 11, so it failed on the page as it was).
+
+Checks: `CWP_PIN=<the PIN> bash verify/all.sh` runs the program's tools (see CySA-Sims' and Network-Sims' CLAUDE.md), the
+theme saved as light and as dark (`cwp:theme`), the lab's own six checks, and a scan that fails if the PIN is in any file (on
+the original it finds seven). Before: 8 of 260 runs under the floor as the page opened, 8 kinds after presses; now none.
 
 ## 10. Open
 
@@ -2219,7 +2241,7 @@ events.
   technician makes. A wrong pick goes red and **stays** red, marked at least
   three ways
 - **Five additional scenarios** whenever something new is added
-- **Instructor PIN 3693**
+- **The instructor PIN** (never written in this public repo: the page holds a hash; the checks read `CWP_PIN`)
 - **Calibrate before believing** — plant the defect a check exists to catch and
   confirm it fires
 - **Objectives first, previews during**

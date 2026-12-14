@@ -50,7 +50,7 @@ import { portName } from "./world.js";
    actually paints at, and NOTHING ON THE MAP IS BELOW 12. */
 const W = 680;
 const COLS = 4;
-const BOX_W = 132, BOX_H = 62, GAP_X = 20, GAP_Y = 30;
+const BOX_W = 140, BOX_H = 80, GAP_X = 16, GAP_Y = 30;
 const TOP = 250;
 
 /* Escaped everywhere a name reaches markup. Nothing here is attacker
@@ -102,12 +102,22 @@ export function drawMap(world) {
   /* The one label on the drawing that teaches rather than describes. */
   const doors = open.length;
   parts.push(
-    `<text x="340" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="${doors ? "var(--red)" : "var(--green)"}">` +
+    `<text x="238" y="184" text-anchor="end" font-size="13" font-weight="700" fill="${doors ? "var(--red)" : "var(--green)"}">` +
     (doors
       ? esc(doors + (doors === 1 ? " way in from outside" : " ways in from outside"))
       : "nothing reaches in from outside") +
     `</text>`
   );
+
+  /* --- every link first, so no box has a line drawn across it -------- */
+  order.forEach((d, i) => {
+    const p = at(i);
+    const seg = segmentOf(world, d.id);
+    /* A link the firewall never sees is drawn as a dashed line, because
+       that is the fact segmentation is about: same segment, no
+       inspection, no rule, no record. */
+    parts.push(`<line class="link${seg ? "" : " uninspected"}" x1="340" y1="206" x2="${p.x + BOX_W / 2}" y2="${p.y}"/>`);
+  });
 
   /* --- segment boxes, behind the devices ---------------------------- */
   world.segments.forEach(s => {
@@ -127,19 +137,14 @@ export function drawMap(world) {
   /* --- the devices -------------------------------------------------- */
   order.forEach((d, i) => {
     const p = at(i);
-    const seg = segmentOf(world, d.id);
-    /* A link the firewall never sees is drawn as a dashed line, because
-       that is the fact segmentation is about: same segment, no
-       inspection, no rule, no record. */
     parts.push(
-      `<line class="link${seg ? "" : " uninspected"}" x1="340" y1="206" x2="${p.x + BOX_W / 2}" y2="${p.y}"/>`,
       `<rect class="node-box${isOpen(d.id) ? " exposed" : ""}" x="${p.x}" y="${p.y}" width="${BOX_W}" height="${BOX_H}" rx="10"/>`,
       `<text x="${p.x + BOX_W / 2}" y="${p.y + 24}" text-anchor="middle" font-size="13" font-weight="700">${esc(short(d.name))}</text>`,
       `<text x="${p.x + BOX_W / 2}" y="${p.y + 42}" text-anchor="middle" font-size="12" fill="var(--ink-dim)">${esc(d.ip)}</text>`
     );
     if (isOpen(d.id)) {
       parts.push(
-        `<text x="${p.x + BOX_W / 2}" y="${p.y + 56}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">reachable from outside</text>`
+        `<text x="${p.x + BOX_W / 2}" y="${p.y + 58}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)"><tspan x="${p.x + BOX_W / 2}">reachable</tspan><tspan x="${p.x + BOX_W / 2}" dy="15">from outside</tspan></text>`
       );
     }
   });
@@ -149,6 +154,7 @@ export function drawMap(world) {
   return `<div class="map-wrap">
   <svg class="map" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(summary)}">
     <title>${esc(summary)}</title>
+    <defs><filter id="mapLabelBack" x="-0.03" y="-0.1" width="1.06" height="1.2"><feFlood style="flood-color:var(--surface)"/><feComposite in="SourceGraphic" operator="over"/></filter></defs>
     ${parts.join("\n    ")}
   </svg>
 </div>

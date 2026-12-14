@@ -7,8 +7,9 @@
    ---------------------------------------------------------------------
    THE PIN IS A DOOR, NOT A LOCK, AND THAT IS WORTH SAYING OUT LOUD
 
-   The PIN is in this file. Anybody who opens the page source has it.
-   That is unavoidable in a static site with no server — there is
+   Only a hash of the PIN is in this file (since 14 December 2026: the
+   PIN itself never goes in a public repo). Four digits behind a hash can
+   still be found by trying all ten thousand. That is unavoidable in a static site with no server — there is
    nothing to check a secret against — and pretending otherwise would
    be teaching the wrong thing in a security course.
 
@@ -24,7 +25,9 @@
 
 import { esc } from "./map.js";
 
-const PIN = "3693";
+/* FNV-1a of "patchbay-instructor:" + the PIN, the same hash as Patch Bay and the Subnet Calculator */
+const PIN_HASH = 1166938428;
+function pinOk(v) { const s = "patchbay-instructor:" + String(v || "").trim(); let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h === PIN_HASH; }
 const OPEN_KEY = "cwp:instructor";
 const URL_KEY = "cwp:classurl";
 
@@ -33,7 +36,7 @@ function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /*
 
 export function isOpen() { return read(OPEN_KEY) === "1"; }
 export function tryPin(entered) {
-  const ok = String(entered || "").trim() === PIN;
+  const ok = pinOk(entered);
   if (ok) write(OPEN_KEY, "1");
   return ok;
 }
